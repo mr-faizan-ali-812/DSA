@@ -1,0 +1,137 @@
+================================================================================
+                    SKILLBRIDGE RESUME MATCHER PROJECT
+                          DETAILED DOCUMENTATION
+================================================================================
+
+================================================================================
+                            PROJECT OVERVIEW
+================================================================================
+
+SkillBridge is a Resume and Job Matching System that helps match candidates 
+with suitable job positions based on their skills. The system uses efficient 
+data structures to store, search, and match resumes with job postings.
+
+Key Features:
+- Add and manage resumes with candidate information
+- Add and manage job postings with required skills
+- Search resumes by specific skills
+- Match resumes to jobs based on skill overlap
+- Persistent storage using CSV files
+- Efficient searching and sorting algorithms
+- Robust input validation to prevent crashes
+
+
+================================================================================
+                         HEADER FILES PURPOSE
+================================================================================
+
+1. <iostream>:
+   - Purpose: Enables basic input and output operations (cin/cout).
+   - Usage: Used for terminal-based user interaction.
+
+2. <string>:
+   - Purpose: Provides the 'string' class and manipulation methods.
+   - Usage: Used for storing names, emails, skills, and titles.
+
+3. <fstream>:
+   - Purpose: Handles file stream operations.
+   - Usage: Used to read from and write to 'resumes.csv' and 'jobs.csv'.
+
+4. <sstream>:
+   - Purpose: Provides string stream classes.
+   - Usage: Crucial for parsing CSV lines into individual data fields.
+
+5. <limits>:
+   - Purpose: Provides properties of numeric types.
+   - Usage: Used in cin.ignore() to clear the input buffer safely.
+
+
+================================================================================
+                        DATA STRUCTURES USED
+================================================================================
+
+1. DYNAMIC ARRAY (Custom Implementation: StringArray, ResumeArray, etc.)
+   ----------------------------------------
+   Used For:
+   - Storing skills for each resume and job.
+   - Maintaining temporary collections for sorting and matching results.
+
+   Why Array?
+   ✓ Direct index-based access O(1) allows fast retrieval.
+   ✓ Sequential memory layout is cache-friendly and efficient for iteration.
+   ✓ Simple implementation reduces code complexity.
+
+   Why NOT Other Data Structures?
+   ✗ Stack/Queue: Restricted access (LIFO/FIFO) prevents random skill lookups.
+   ✗ Linked List: High overhead per element and no direct indexing.
+
+
+2. BINARY SEARCH TREE (Custom Implementation: SimpleBST, JobBST)
+   ----------------------------------------
+   Used For:
+   - Organizing all Resumes by candidate name.
+   - Organizing all Jobs by job title.
+
+   Why BST?
+   ✓ Efficient O(log n) searching for specific profiles by name.
+   ✓ Maintains alphabetical order automatically via In-Order traversal.
+   ✓ Faster insertions/deletions compared to a sorted array.
+
+   Why NOT Other Data Structures?
+   ✗ Unsorted Array: Searching becomes O(n), which is slow for large databases.
+   ✗ Graph: Unnecessary complexity for simple hierarchical/sorted data.
+
+
+================================================================================
+                        FUNCTIONS ENLISTED
+================================================================================
+
+CORE CLASS: StringArray / ResumeArray / JobArray
+- resize(): Dynamically doubles memory capacity when the array is full.
+- add(): Inserts a new element into the array.
+- contains(): Checks if a specific string exists in the array (Skill Search).
+- sortByMatchCount(): (JobMatchArray only) Bubble sort implementation for matches.
+
+CORE CLASS: SimpleBST / JobBST
+- insert(): Adds a new node to the tree alphabetically.
+- getAll(): Returns an array of all items using In-Order traversal.
+- search(): Finds a specific node by its key (name/title).
+- remove(): Safely deletes a node while maintaining BST properties.
+
+MANAGER CLASS (System Logic)
+- splitString(): Utility to parse CSV strings into array tokens.
+- getValidatedInt(): Ensures user enters a valid number within a specific range.
+- getValidatedString(): Ensures user input is not empty or malformed.
+- inputResume() / inputJob(): Handles the UI flow for adding new data.
+- saveToCSV() / loadFromCSV(): Core file handling for persistent data storage.
+- addResume() / addJob(): High-level logic to integrate user input into the BST.
+- listResumes() / listJobs(): Displays formatted lists of all stored entries.
+- searchBySkill(): Filters resumes based on a specific user-entered skill.
+- matchResumeToJobs(): The matching engine that scores jobs against a resume.
+
+
+================================================================================
+                        STEP-BY-STEP WORKFLOW
+================================================================================
+
+1. INITIALIZATION: Program loads existing CSV data into BSTs for fast access.
+2. INPUT VALIDATION: Every user input is checked. If invalid, users are prompted again.
+3. DATA STORAGE: New entries are stored in BSTs (ordered) and immediately written to CSV.
+4. MATCHING ENGINE: Calculates intersection of Resume Skills and Job Required Skills.
+5. CLEAN EXIT: All data is re-saved, and dynamic memory is deallocated via destructors.
+
+
+================================================================================
+                          PRO PRESENTATION TIP
+================================================================================
+
+PRO TIP: To boost your project's presentation, always demonstrate the 
+"Input Validation" and "Persistent Storage" features. Intentionally enter 
+wrong data (like text for age/experience) to show how robust the system is. 
+Also, show that the 'resumes.csv' and 'jobs.csv' files update in real-time. 
+This proves your system isn't just a temporary simulation but a practical tool.
+
+
+================================================================================
+                             END OF DOCUMENTATION
+================================================================================
